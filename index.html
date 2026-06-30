@@ -23,6 +23,7 @@
       </div>
       <div id="convList" class="conv-list"></div>
       <div class="sidebar-foot">
+        <button id="authBtn" class="btn-ghost hidden">👤 Iniciar sesión</button>
         <button id="settingsBtn" class="btn-ghost">⚙️ Ajustes y llaves</button>
         <button id="installBtn" class="btn-ghost hidden">⬇️ Instalar app</button>
       </div>
@@ -108,8 +109,37 @@
     </div>
   </div>
 
+  <!-- Modal de login / registro -->
+  <div id="authModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Iniciar sesión">
+    <div class="modal-card auth-card">
+      <div class="modal-head">
+        <h2>Entrar para sincronizar</h2>
+        <button id="closeAuth" class="btn-icon" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted">Inicia sesión para que tus conversaciones aparezcan en todos tus dispositivos.</p>
+        <div class="field">
+          <label for="authEmail">Email</label>
+          <input type="email" id="authEmail" autocomplete="email" placeholder="tucorreo@ejemplo.com" />
+        </div>
+        <div class="field">
+          <label for="authPass">Contraseña</label>
+          <input type="password" id="authPass" autocomplete="current-password" placeholder="Mínimo 6 caracteres" />
+        </div>
+        <div id="authError" class="auth-error hidden"></div>
+        <div id="authInfo" class="auth-info hidden"></div>
+        <div class="auth-actions">
+          <button id="signupBtn" class="btn-ghost">Crear cuenta</button>
+          <button id="loginBtn" class="btn-primary">Entrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="backdrop" class="backdrop hidden"></div>
 
+  <script src="config.js"></script>
+  <script src="sync.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

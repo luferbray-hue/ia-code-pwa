@@ -310,6 +310,19 @@ button { font-family: inherit; cursor: pointer; }
 
 .modal-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 18px; }
 
+/* ---------- Auth ---------- */
+.auth-card { width: min(420px, 100%); }
+.auth-actions { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; }
+.auth-error {
+  background: rgba(248, 113, 113, 0.12); border: 1px solid var(--red);
+  color: #fca5a5; border-radius: 9px; padding: 9px 11px; font-size: 13px; margin-top: 6px;
+}
+.auth-info {
+  background: rgba(52, 211, 153, 0.12); border: 1px solid var(--green);
+  color: #6ee7b7; border-radius: 9px; padding: 9px 11px; font-size: 13px; margin-top: 6px;
+}
+#authBtn.logged { color: var(--green); border-color: var(--border); }
+
 /* ---------- Scrollbars ---------- */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-thumb { background: var(--bg-3); border-radius: 8px; border: 2px solid var(--panel); }

@@ -1,10 +1,12 @@
 // Service Worker — cachea el "app shell" para instalar y funcionar offline.
 // Las llamadas a las APIs de IA NUNCA se cachean (network-only): siempre van a la red.
-const CACHE = 'multiai-code-v7';
+const CACHE = 'multiai-code-v8';
 const SHELL = [
   './',
   './index.html',
   './styles.css',
+  './config.js',
+  './sync.js',
   './app.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
