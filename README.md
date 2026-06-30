@@ -41,6 +41,7 @@ Es 100% estática, así que sirve cualquier hosting estático:
 - Cambio de IA y modelo desde la barra superior (con opción de **modelo personalizado**).
 - Streaming de respuestas (se ven escribiéndose) y botón **Detener**.
 - Bloques de código con botón **Copiar**.
+- **Guardar código en una carpeta de tu PC** (botón 📁 Carpeta + 💾 Guardar en cada bloque): eliges una carpeta una vez y la IA escribe los archivos ahí. Usa la File System Access API (Chrome/Edge de escritorio). La PWA solo accede a la carpeta que elijas, nada más.
 - Varias conversaciones; opción de guardarlas en el dispositivo.
 - Instrucción de sistema editable (personalidad del asistente).
 - Funciona offline (la interfaz; las respuestas necesitan internet).

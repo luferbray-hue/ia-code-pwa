@@ -146,6 +146,8 @@ button { font-family: inherit; cursor: pointer; }
   font-size: 13.5px;
   max-width: 260px;
 }
+.folder-btn { padding: 7px 11px; font-size: 13px; white-space: nowrap; }
+.folder-btn.active { color: var(--green); border-color: var(--green); }
 .provider-status { margin-left: auto; font-size: 12.5px; display: flex; align-items: center; gap: 6px; }
 .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 .dot.ok { background: var(--green); }
@@ -203,12 +205,14 @@ button { font-family: inherit; cursor: pointer; }
   font-size: 12px; color: var(--text-dim);
 }
 .codeblock-head .lang { font-family: var(--mono); text-transform: lowercase; }
-.copy-btn {
+.codeblock-head .cb-actions { display: flex; gap: 6px; }
+.copy-btn, .save-btn {
   background: transparent; border: 1px solid var(--border);
   color: var(--text-dim); border-radius: 7px; padding: 3px 9px; font-size: 12px;
 }
-.copy-btn:hover { background: var(--bg-3); color: var(--text); }
-.copy-btn.done { color: var(--green); border-color: var(--green); }
+.copy-btn:hover, .save-btn:hover { background: var(--bg-3); color: var(--text); }
+.copy-btn.done, .save-btn.done { color: var(--green); border-color: var(--green); }
+.save-btn.err { color: var(--red); border-color: var(--red); }
 .codeblock pre { margin: 0; padding: 13px 14px; overflow-x: auto; }
 .codeblock code { font-family: var(--mono); font-size: 13px; line-height: 1.55; white-space: pre; }
 
