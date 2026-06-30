@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f17" />
+  <title>MultiAI Code — Asistente de código</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Barra lateral -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-head">
+        <div class="brand">
+          <span class="brand-glyph">&lt;/&gt;</span>
+          <span class="brand-name">MultiAI Code</span>
+        </div>
+        <button id="newChatBtn" class="btn-icon" title="Nueva conversación" aria-label="Nueva conversación">+</button>
+      </div>
+      <div id="convList" class="conv-list"></div>
+      <div class="sidebar-foot">
+        <button id="settingsBtn" class="btn-ghost">⚙️ Ajustes y llaves</button>
+        <button id="installBtn" class="btn-ghost hidden">⬇️ Instalar app</button>
+      </div>
+    </aside>
+
+    <!-- Panel principal -->
+    <main class="main">
+      <header class="topbar">
+        <button id="menuBtn" class="btn-icon only-mobile" title="Menú" aria-label="Menú">☰</button>
+        <div class="selectors">
+          <label class="sel">
+            <span>IA</span>
+            <select id="providerSelect"></select>
+          </label>
+          <label class="sel">
+            <span>Modelo</span>
+            <select id="modelSelect"></select>
+          </label>
+        </div>
+        <div id="providerStatus" class="provider-status"></div>
+      </header>
+
+      <section id="messages" class="messages">
+        <div id="welcome" class="welcome">
+          <div class="welcome-glyph">&lt;/&gt;</div>
+          <h1>Asistente de código multi-IA</h1>
+          <p>Gemini + OpenRouter (DeepSeek, Qwen Coder, Llama…) — gratis, con tus propias llaves, sin servidor.</p>
+          <p class="welcome-hint">Para empezar, abre <strong>⚙️ Ajustes y llaves</strong> y pega al menos una API key.</p>
+          <div class="examples">
+            <button class="example">Escríbeme una función en Python que valide un email</button>
+            <button class="example">Explica qué hace este código y cómo mejorarlo</button>
+            <button class="example">¿Cómo hago un debounce en JavaScript?</button>
+            <button class="example">Convierte este JSON a una interfaz de TypeScript</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="composer">
+        <div class="composer-inner">
+          <textarea id="input" rows="1" placeholder="Escribe tu pregunta de código…  (Enter envía · Shift+Enter salto de línea)"></textarea>
+          <button id="sendBtn" class="btn-send" title="Enviar">➤</button>
+          <button id="stopBtn" class="btn-stop hidden" title="Detener">■</button>
+        </div>
+        <div class="composer-foot">
+          <span id="tokenHint" class="muted">Tus llaves se guardan solo en este dispositivo (localStorage).</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Modal de ajustes -->
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Ajustes">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Ajustes y llaves</h2>
+        <button id="closeSettings" class="btn-icon" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted">
+          Cada proveedor necesita su propia API key (gratuita). Se guardan solo en tu navegador.
+        </p>
+
+        <div id="providerSettings"></div>
+
+        <div class="field">
+          <label for="systemPrompt">Instrucción de sistema (personalidad del asistente)</label>
+          <textarea id="systemPrompt" rows="3"></textarea>
+        </div>
+
+        <div class="field-inline">
+          <label for="persistChats">
+            <input type="checkbox" id="persistChats" />
+            Guardar conversaciones en este dispositivo
+          </label>
+        </div>
+
+        <div class="modal-actions">
+          <button id="clearAllBtn" class="btn-ghost danger">Borrar todo (llaves y chats)</button>
+          <button id="saveSettings" class="btn-primary">Guardar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="backdrop" class="backdrop hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

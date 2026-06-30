@@ -1,0 +1,13 @@
+# OS / editores
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Logs / temporales
+*.log
+*.tmp
+
+# NOTA: este proyecto es BYOK — las API keys viven solo en el navegador
+# (localStorage), NUNCA en archivos. No hay secretos que ignorar aquí.
